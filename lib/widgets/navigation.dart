@@ -1,4 +1,6 @@
 
+
+import '../screens/mes_livres_screen.dart';
 import 'package:flutter/material.dart';
 import '../screens/accueil_screen.dart';
 import '../services/bibliotheque_service.dart';
@@ -23,11 +25,7 @@ class _NavigationState extends State<Navigation> {
   Widget build(BuildContext context) {
     final pages = [
       AccueilScreen(service: widget.service),
-
-      Scaffold(
-        appBar: AppBar(title: const Text('Mes livres')),
-        body: const Center(child: Text('Mes livres')),
-      ),
+MesLivresScreen(service: widget.service),
 
       Scaffold(
         appBar: AppBar(title: const Text('Catégories')),
