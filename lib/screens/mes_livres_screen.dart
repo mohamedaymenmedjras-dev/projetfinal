@@ -1,4 +1,5 @@
 
+import 'ajouter_livre_screen.dart';
 import 'details_livre_screen.dart';
 import 'package:flutter/material.dart';
 import '../services/bibliotheque_service.dart';
@@ -31,10 +32,42 @@ class _MesLivresScreenState
   Widget build(BuildContext context) {
     final livres = widget.service.obtenirLivres();
 
-    return Scaffold(
-      appBar: AppBar(
-        title: const Text('Mes livres'),
-      ),
+    
+return Scaffold(
+  appBar: AppBar(
+    title: const Text('Mes livres'),
+  ),
+
+  floatingActionButton: FloatingActionButton(
+    backgroundColor: AppTheme.bleuPrincipal,
+    foregroundColor: Colors.white,
+
+    onPressed: () async {
+      final resultat = await Navigator.push<bool>(
+        context,
+        MaterialPageRoute(
+          builder: (context) => AjouterLivreScreen(
+            service: widget.service,
+          ),
+        ),
+      );
+
+      if (!mounted) return;
+
+      if (resultat == true) {
+        setState(() {});
+
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(
+            content: Text('Livre ajouté avec succès !'),
+          ),
+        );
+      }
+    },
+
+    child: const Icon(Icons.add),
+  ),
+
 
       body: livres.isEmpty
           ? const Center(
