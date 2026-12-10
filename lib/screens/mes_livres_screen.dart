@@ -176,14 +176,21 @@ return Scaffold(
                           ),
                         ),
 
-                        Icon(
-                          livre.estFavori
-                              ? Icons.favorite
-                              : Icons.favorite_border,
-                          color: livre.estFavori
-                              ? Colors.red
-                              : Colors.grey,
-                        ),
+                        IconButton(
+  icon: Icon(
+    livre.estFavori
+        ? Icons.favorite
+        : Icons.favorite_border,
+    color: livre.estFavori
+        ? Colors.red
+        : Colors.grey,
+  ),
+  onPressed: () {
+    setState(() {
+      widget.service.basculerFavori(livre.id);
+    });
+  },
+)
                       ],
                     ),
                                   ),

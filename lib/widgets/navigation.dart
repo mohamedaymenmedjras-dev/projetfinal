@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../screens/accueil_screen.dart';
 import '../screens/mes_livres_screen.dart';
 import '../screens/categories_screen.dart';
+import '../screens/favoris_screen.dart';
 import '../services/bibliotheque_service.dart';
 import '../theme/app_theme.dart';
 
@@ -32,14 +33,7 @@ class _NavigationState extends State<Navigation> {
 
       CategoriesScreen(service: widget.service),
 
-      Scaffold(
-        appBar: AppBar(
-          title: const Text('Mes favoris'),
-        ),
-        body: const Center(
-          child: Text('Mes favoris'),
-        ),
-      ),
+      FavorisScreen(service: widget.service),
 
       Scaffold(
         appBar: AppBar(

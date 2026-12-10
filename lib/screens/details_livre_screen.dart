@@ -146,17 +146,34 @@ class _DetailsLivreScreenState
                 const Divider(),
 
                 ListTile(
-                  leading: Icon(
-                    livre.estFavori
-                        ? Icons.favorite
-                        : Icons.favorite_border,
-                    color: Colors.red,
-                  ),
-                  title: const Text('Favori'),
-                  subtitle: Text(
-                    livre.estFavori ? 'Oui' : 'Non',
-                  ),
-                ),
+  leading: Icon(
+    livre.estFavori
+        ? Icons.favorite
+        : Icons.favorite_border,
+    color: Colors.red,
+  ),
+
+  title: const Text('Favori'),
+
+  subtitle: Text(
+    livre.estFavori ? 'Oui' : 'Non',
+  ),
+
+  trailing: IconButton(
+    icon: Icon(
+      livre.estFavori
+          ? Icons.favorite
+          : Icons.favorite_border,
+      color: Colors.red,
+    ),
+
+    onPressed: () {
+      setState(() {
+        widget.service.basculerFavori(livre.id);
+      });
+    },
+  ),
+),
               ],
             ),
           ),
