@@ -1,8 +1,8 @@
 
-
-import '../screens/mes_livres_screen.dart';
 import 'package:flutter/material.dart';
 import '../screens/accueil_screen.dart';
+import '../screens/mes_livres_screen.dart';
+import '../screens/categories_screen.dart';
 import '../services/bibliotheque_service.dart';
 import '../theme/app_theme.dart';
 
@@ -19,27 +19,35 @@ class Navigation extends StatefulWidget {
 }
 
 class _NavigationState extends State<Navigation> {
+
   int indexActuel = 0;
 
   @override
   Widget build(BuildContext context) {
+
     final pages = [
       AccueilScreen(service: widget.service),
-MesLivresScreen(service: widget.service),
+
+      MesLivresScreen(service: widget.service),
+
+      CategoriesScreen(service: widget.service),
 
       Scaffold(
-        appBar: AppBar(title: const Text('Catégories')),
-        body: const Center(child: Text('Catégories')),
+        appBar: AppBar(
+          title: const Text('Mes favoris'),
+        ),
+        body: const Center(
+          child: Text('Mes favoris'),
+        ),
       ),
 
       Scaffold(
-        appBar: AppBar(title: const Text('Mes favoris')),
-        body: const Center(child: Text('Mes favoris')),
-      ),
-
-      Scaffold(
-        appBar: AppBar(title: const Text('Recherche')),
-        body: const Center(child: Text('Recherche')),
+        appBar: AppBar(
+          title: const Text('Recherche'),
+        ),
+        body: const Center(
+          child: Text('Recherche'),
+        ),
       ),
     ];
 
@@ -48,13 +56,9 @@ MesLivresScreen(service: widget.service),
 
       bottomNavigationBar: BottomNavigationBar(
         currentIndex: indexActuel,
-
         type: BottomNavigationBarType.fixed,
-
         backgroundColor: Colors.white,
-
         selectedItemColor: AppTheme.bleuPrincipal,
-
         unselectedItemColor: Colors.grey,
 
         onTap: (index) {
@@ -68,18 +72,22 @@ MesLivresScreen(service: widget.service),
             icon: Icon(Icons.home),
             label: 'Accueil',
           ),
+
           BottomNavigationBarItem(
             icon: Icon(Icons.menu_book),
             label: 'Mes livres',
           ),
+
           BottomNavigationBarItem(
             icon: Icon(Icons.category),
             label: 'Catégories',
           ),
+
           BottomNavigationBarItem(
             icon: Icon(Icons.favorite),
             label: 'Favoris',
           ),
+
           BottomNavigationBarItem(
             icon: Icon(Icons.search),
             label: 'Recherche',
