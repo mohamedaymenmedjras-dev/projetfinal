@@ -80,15 +80,21 @@ return Scaffold(
                 final livre = livres[index];
 
                 return GestureDetector(
-  onTap: () {
-    Navigator.push(
-      context,
-      MaterialPageRoute(
-        builder: (context) =>
-            DetailsLivreScreen(livre: livre),
+  onTap: () async {
+  await Navigator.push(
+    context,
+    MaterialPageRoute(
+      builder: (context) => DetailsLivreScreen(
+        livre: livre,
+        service: widget.service,
       ),
-    );
-  },
+    ),
+  );
+
+  if (!mounted) return;
+
+  setState(() {});
+},
   child: Card(
                   color: Colors.white,
                   margin: const EdgeInsets.only(

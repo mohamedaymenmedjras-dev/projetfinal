@@ -1,18 +1,32 @@
 
 import 'package:flutter/material.dart';
 import '../models/livre.dart';
+import '../services/bibliotheque_service.dart';
 import '../theme/app_theme.dart';
+import 'modifier_livre_screen.dart';
 
-class DetailsLivreScreen extends StatelessWidget {
+class DetailsLivreScreen extends StatefulWidget {
   final Livre livre;
+  final BibliothequeService service;
 
   const DetailsLivreScreen({
     super.key,
     required this.livre,
+    required this.service,
   });
 
   @override
+  State<DetailsLivreScreen> createState() =>
+      _DetailsLivreScreenState();
+}
+
+class _DetailsLivreScreenState
+    extends State<DetailsLivreScreen> {
+
+  @override
   Widget build(BuildContext context) {
+    final livre = widget.livre;
+
     return Scaffold(
       appBar: AppBar(
         title: const Text('Détails du livre'),
@@ -20,6 +34,7 @@ class DetailsLivreScreen extends StatelessWidget {
 
       body: ListView(
         padding: const EdgeInsets.all(20),
+
         children: [
           Center(
             child: Container(
@@ -110,10 +125,7 @@ class DetailsLivreScreen extends StatelessWidget {
 
           const SizedBox(height: 10),
 
-          Text(
-            livre.description,
-            style: const TextStyle(fontSize: 16),
-          ),
+          Text(livre.description),
 
           const SizedBox(height: 20),
 
@@ -131,7 +143,38 @@ class DetailsLivreScreen extends StatelessWidget {
             livre.notes.isEmpty
                 ? 'Aucune note personnelle.'
                 : livre.notes,
-            style: const TextStyle(fontSize: 16),
+          ),
+
+          const SizedBox(height: 25),
+
+          ElevatedButton.icon(
+            onPressed: () async {
+              final resultat = await Navigator.push<bool>(
+                context,
+                MaterialPageRoute(
+                  builder: (context) => ModifierLivreScreen(
+                    livre: livre,
+                    service: widget.service,
+                  ),
+                ),
+              );
+
+              if (!mounted) return;
+
+              if (resultat == true) {
+                setState(() {});
+
+                ScaffoldMessenger.of(context).showSnackBar(
+                  const SnackBar(
+                    content: Text(
+                      'Livre modifié avec succès !',
+                    ),
+                  ),
+                );
+              }
+            },
+            icon: const Icon(Icons.edit),
+            label: const Text('Modifier le livre'),
           ),
         ],
       ),
