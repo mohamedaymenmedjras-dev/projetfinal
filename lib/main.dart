@@ -1,16 +1,26 @@
+
 import 'package:flutter/material.dart';
+import 'screens/accueil_screen.dart';
+import 'services/bibliotheque_service.dart';
+import 'theme/app_theme.dart';
 
 void main() {
-  runApp(const MainApp());
+  runApp(MaBibliotheque());
 }
 
-class MainApp extends StatelessWidget {
-  const MainApp({super.key});
+class MaBibliotheque extends StatelessWidget {
+  MaBibliotheque({super.key});
+
+  final BibliothequeService service =
+      BibliothequeService();
 
   @override
   Widget build(BuildContext context) {
-    return const MaterialApp(
-      home: Scaffold(body: Center(child: Text('Hello World!'))),
+    return MaterialApp(
+      title: 'Ma Bibliothèque',
+      debugShowCheckedModeBanner: false,
+      theme: AppTheme.theme,
+      home: AccueilScreen(service: service),
     );
   }
 }
