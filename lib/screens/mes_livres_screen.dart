@@ -1,4 +1,5 @@
 
+import 'details_livre_screen.dart';
 import 'package:flutter/material.dart';
 import '../services/bibliotheque_service.dart';
 import '../theme/app_theme.dart';
@@ -45,7 +46,17 @@ class _MesLivresScreenState
               itemBuilder: (context, index) {
                 final livre = livres[index];
 
-                return Card(
+                return GestureDetector(
+  onTap: () {
+    Navigator.push(
+      context,
+      MaterialPageRoute(
+        builder: (context) =>
+            DetailsLivreScreen(livre: livre),
+      ),
+    );
+  },
+  child: Card(
                   color: Colors.white,
                   margin: const EdgeInsets.only(
                     bottom: 12,
@@ -136,8 +147,9 @@ class _MesLivresScreenState
                         ),
                       ],
                     ),
-                  ),
-                );
+                                  ),
+                ),
+              );
               },
             ),
     );
