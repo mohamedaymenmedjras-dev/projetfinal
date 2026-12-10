@@ -23,6 +23,54 @@ class DetailsLivreScreen extends StatefulWidget {
 class _DetailsLivreScreenState
     extends State<DetailsLivreScreen> {
 
+  // Fonction de suppression
+  Future<void> supprimerLivre() async {
+    final confirmation = await showDialog<bool>(
+      context: context,
+      builder: (context) {
+        return AlertDialog(
+          title: const Text('Supprimer le livre'),
+          content: Text(
+            'Voulez-vous vraiment supprimer '
+            '"${widget.livre.titre}" ?',
+          ),
+          actions: [
+            TextButton(
+              onPressed: () {
+                Navigator.pop(context, false);
+              },
+              child: const Text('Annuler'),
+            ),
+            TextButton(
+              onPressed: () {
+                Navigator.pop(context, true);
+              },
+              child: const Text(
+                'Supprimer',
+                style: TextStyle(color: Colors.red),
+              ),
+            ),
+          ],
+        );
+      },
+    );
+
+    if (!mounted) return;
+
+    if (confirmation == true) {
+      widget.service.supprimerLivre(widget.livre.id);
+
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+          content: Text('Livre supprimé avec succès !'),
+          backgroundColor: Colors.green,
+        ),
+      );
+
+      Navigator.pop(context, true);
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     final livre = widget.livre;
@@ -147,6 +195,7 @@ class _DetailsLivreScreenState
 
           const SizedBox(height: 25),
 
+          // Bouton de modification
           ElevatedButton.icon(
             onPressed: () async {
               final resultat = await Navigator.push<bool>(
@@ -175,6 +224,19 @@ class _DetailsLivreScreenState
             },
             icon: const Icon(Icons.edit),
             label: const Text('Modifier le livre'),
+          ),
+
+          const SizedBox(height: 15),
+
+          // Bouton de suppression
+          ElevatedButton.icon(
+            onPressed: supprimerLivre,
+            style: ElevatedButton.styleFrom(
+              backgroundColor: Colors.red,
+              foregroundColor: Colors.white,
+            ),
+            icon: const Icon(Icons.delete_outline),
+            label: const Text('Supprimer le livre'),
           ),
         ],
       ),
