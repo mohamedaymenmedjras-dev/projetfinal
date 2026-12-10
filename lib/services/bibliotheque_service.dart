@@ -1,4 +1,3 @@
-
 import '../models/livre.dart';
 
 class BibliothequeService {
@@ -57,25 +56,20 @@ class BibliothequeService {
   }
 
   // Supprimer un livre
-   void supprimerLivre(String id) {
+  void supprimerLivre(String id) {
     livres.removeWhere((livre) => livre.id == id);
   }
 
   void basculerFavori(String id) {
-    final index = livres.indexWhere(
-      (livre) => livre.id == id,
-    );
+    final index = livres.indexWhere((livre) => livre.id == id);
 
     if (index != -1) {
-      livres[index].estFavori =
-          !livres[index].estFavori;
+      livres[index].estFavori = !livres[index].estFavori;
     }
   }
 
-    List<Livre> obtenirFavoris() {
-    return livres.where(
-      (livre) => livre.estFavori,
-    ).toList();
+  List<Livre> obtenirFavoris() {
+    return livres.where((livre) => livre.estFavori).toList();
   }
 
   List<Livre> rechercherLivres(String recherche) {

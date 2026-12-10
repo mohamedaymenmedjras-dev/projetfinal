@@ -1,5 +1,5 @@
-
 import 'package:flutter/material.dart';
+
 import '../services/bibliotheque_service.dart';
 import '../theme/app_theme.dart';
 import 'details_livre_screen.dart';
@@ -7,27 +7,19 @@ import 'details_livre_screen.dart';
 class FavorisScreen extends StatefulWidget {
   final BibliothequeService service;
 
-  const FavorisScreen({
-    super.key,
-    required this.service,
-  });
+  const FavorisScreen({super.key, required this.service});
 
   @override
-  State<FavorisScreen> createState() =>
-      _FavorisScreenState();
+  State<FavorisScreen> createState() => _FavorisScreenState();
 }
 
-class _FavorisScreenState
-    extends State<FavorisScreen> {
-
+class _FavorisScreenState extends State<FavorisScreen> {
   @override
   Widget build(BuildContext context) {
     final favoris = widget.service.obtenirFavoris();
 
     return Scaffold(
-      appBar: AppBar(
-        title: const Text('Mes favoris'),
-      ),
+      appBar: AppBar(title: const Text('Mes favoris')),
 
       body: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -49,8 +41,7 @@ class _FavorisScreenState
             child: favoris.isEmpty
                 ? const Center(
                     child: Column(
-                      mainAxisAlignment:
-                          MainAxisAlignment.center,
+                      mainAxisAlignment: MainAxisAlignment.center,
                       children: [
                         Icon(
                           Icons.favorite_border,
@@ -62,15 +53,11 @@ class _FavorisScreenState
 
                         Text(
                           'Aucun livre favori',
-                          style: TextStyle(
-                            fontSize: 18,
-                            color: Colors.grey,
-                          ),
+                          style: TextStyle(fontSize: 18, color: Colors.grey),
                         ),
                       ],
                     ),
                   )
-
                 : ListView.builder(
                     padding: const EdgeInsets.all(15),
                     itemCount: favoris.length,
@@ -80,13 +67,10 @@ class _FavorisScreenState
 
                       return Card(
                         color: Colors.white,
-                        margin: const EdgeInsets.only(
-                          bottom: 12,
-                        ),
+                        margin: const EdgeInsets.only(bottom: 12),
 
                         child: ListTile(
-                          contentPadding:
-                              const EdgeInsets.all(12),
+                          contentPadding: const EdgeInsets.all(12),
 
                           leading: Container(
                             width: 55,
@@ -94,8 +78,7 @@ class _FavorisScreenState
 
                             decoration: BoxDecoration(
                               color: const Color(0xFFD8C6F5),
-                              borderRadius:
-                                  BorderRadius.circular(8),
+                              borderRadius: BorderRadius.circular(8),
                             ),
 
                             child: const Icon(
@@ -122,23 +105,16 @@ class _FavorisScreenState
                           isThreeLine: true,
 
                           trailing: IconButton(
-                            icon: const Icon(
-                              Icons.favorite,
-                              color: Colors.red,
-                            ),
+                            icon: const Icon(Icons.favorite, color: Colors.red),
 
                             onPressed: () {
                               setState(() {
-                                widget.service
-                                    .basculerFavori(livre.id);
+                                widget.service.basculerFavori(livre.id);
                               });
 
-                              ScaffoldMessenger.of(context)
-                                  .showSnackBar(
+                              ScaffoldMessenger.of(context).showSnackBar(
                                 const SnackBar(
-                                  content: Text(
-                                    'Livre retiré des favoris',
-                                  ),
+                                  content: Text('Livre retiré des favoris'),
                                 ),
                               );
                             },
@@ -148,8 +124,7 @@ class _FavorisScreenState
                             await Navigator.push(
                               context,
                               MaterialPageRoute(
-                                builder: (context) =>
-                                    DetailsLivreScreen(
+                                builder: (context) => DetailsLivreScreen(
                                   livre: livre,
                                   service: widget.service,
                                 ),

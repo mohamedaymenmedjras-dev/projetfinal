@@ -1,24 +1,18 @@
-
 import 'package:flutter/material.dart';
+
 import '../models/livre.dart';
 import '../services/bibliotheque_service.dart';
 
 class AjouterLivreScreen extends StatefulWidget {
   final BibliothequeService service;
 
-  const AjouterLivreScreen({
-    super.key,
-    required this.service,
-  });
+  const AjouterLivreScreen({super.key, required this.service});
 
   @override
-  State<AjouterLivreScreen> createState() =>
-      _AjouterLivreScreenState();
+  State<AjouterLivreScreen> createState() => _AjouterLivreScreenState();
 }
 
-class _AjouterLivreScreenState
-    extends State<AjouterLivreScreen> {
-
+class _AjouterLivreScreenState extends State<AjouterLivreScreen> {
   final _formKey = GlobalKey<FormState>();
 
   final titreController = TextEditingController();
@@ -38,18 +32,12 @@ class _AjouterLivreScreenState
     'Autres',
   ];
 
-  final statuts = [
-    'À lire',
-    'En cours',
-    'Terminé',
-  ];
+  final statuts = ['À lire', 'En cours', 'Terminé'];
 
   void enregistrerLivre() {
     if (_formKey.currentState!.validate()) {
-
       final nouveauLivre = Livre(
-        id: DateTime.now()
-            .microsecondsSinceEpoch.toString(),
+        id: DateTime.now().microsecondsSinceEpoch.toString(),
         titre: titreController.text.trim(),
         auteur: auteurController.text.trim(),
         categorie: categorie,
@@ -76,9 +64,7 @@ class _AjouterLivreScreenState
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-        title: const Text('Ajouter un livre'),
-      ),
+      appBar: AppBar(title: const Text('Ajouter un livre')),
 
       body: Form(
         key: _formKey,
@@ -94,8 +80,7 @@ class _AjouterLivreScreenState
                 prefixIcon: Icon(Icons.menu_book),
               ),
               validator: (value) {
-                if (value == null ||
-                    value.trim().isEmpty) {
+                if (value == null || value.trim().isEmpty) {
                   return 'Veuillez saisir un titre';
                 }
                 return null;
@@ -111,8 +96,7 @@ class _AjouterLivreScreenState
                 prefixIcon: Icon(Icons.person),
               ),
               validator: (value) {
-                if (value == null ||
-                    value.trim().isEmpty) {
+                if (value == null || value.trim().isEmpty) {
                   return 'Veuillez saisir un auteur';
                 }
                 return null;
@@ -128,10 +112,7 @@ class _AjouterLivreScreenState
                 prefixIcon: Icon(Icons.category),
               ),
               items: categories.map((element) {
-                return DropdownMenuItem(
-                  value: element,
-                  child: Text(element),
-                );
+                return DropdownMenuItem(value: element, child: Text(element));
               }).toList(),
               onChanged: (value) {
                 setState(() {
@@ -149,10 +130,7 @@ class _AjouterLivreScreenState
                 prefixIcon: Icon(Icons.bookmark),
               ),
               items: statuts.map((element) {
-                return DropdownMenuItem(
-                  value: element,
-                  child: Text(element),
-                );
+                return DropdownMenuItem(value: element, child: Text(element));
               }).toList(),
               onChanged: (value) {
                 setState(() {
@@ -166,9 +144,7 @@ class _AjouterLivreScreenState
             TextFormField(
               controller: descriptionController,
               maxLines: 4,
-              decoration: const InputDecoration(
-                labelText: 'Description',
-              ),
+              decoration: const InputDecoration(labelText: 'Description'),
             ),
 
             const SizedBox(height: 15),

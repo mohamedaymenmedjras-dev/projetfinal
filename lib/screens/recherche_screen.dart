@@ -1,5 +1,5 @@
-
 import 'package:flutter/material.dart';
+
 import '../services/bibliotheque_service.dart';
 import '../theme/app_theme.dart';
 import 'details_livre_screen.dart';
@@ -7,19 +7,13 @@ import 'details_livre_screen.dart';
 class RechercheScreen extends StatefulWidget {
   final BibliothequeService service;
 
-  const RechercheScreen({
-    super.key,
-    required this.service,
-  });
+  const RechercheScreen({super.key, required this.service});
 
   @override
-  State<RechercheScreen> createState() =>
-      _RechercheScreenState();
+  State<RechercheScreen> createState() => _RechercheScreenState();
 }
 
-class _RechercheScreenState
-    extends State<RechercheScreen> {
-
+class _RechercheScreenState extends State<RechercheScreen> {
   final rechercheController = TextEditingController();
 
   String recherche = '';
@@ -32,14 +26,10 @@ class _RechercheScreenState
 
   @override
   Widget build(BuildContext context) {
-
-    final resultats =
-        widget.service.rechercherLivres(recherche);
+    final resultats = widget.service.rechercherLivres(recherche);
 
     return Scaffold(
-      appBar: AppBar(
-        title: const Text('Recherche'),
-      ),
+      appBar: AppBar(title: const Text('Recherche')),
 
       body: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -58,9 +48,7 @@ class _RechercheScreenState
           ),
 
           Padding(
-            padding: const EdgeInsets.symmetric(
-              horizontal: 15,
-            ),
+            padding: const EdgeInsets.symmetric(horizontal: 15),
 
             child: TextField(
               controller: rechercheController,
@@ -95,10 +83,7 @@ class _RechercheScreenState
             padding: const EdgeInsets.all(20),
             child: Text(
               '${resultats.length} résultat(s)',
-              style: const TextStyle(
-                fontSize: 18,
-                fontWeight: FontWeight.bold,
-              ),
+              style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
             ),
           ),
 
@@ -106,28 +91,19 @@ class _RechercheScreenState
             child: resultats.isEmpty
                 ? const Center(
                     child: Column(
-                      mainAxisAlignment:
-                          MainAxisAlignment.center,
+                      mainAxisAlignment: MainAxisAlignment.center,
                       children: [
-                        Icon(
-                          Icons.search_off,
-                          size: 80,
-                          color: Colors.grey,
-                        ),
+                        Icon(Icons.search_off, size: 80, color: Colors.grey),
 
                         SizedBox(height: 15),
 
                         Text(
                           'Aucun livre trouvé',
-                          style: TextStyle(
-                            fontSize: 18,
-                            color: Colors.grey,
-                          ),
+                          style: TextStyle(fontSize: 18, color: Colors.grey),
                         ),
                       ],
                     ),
                   )
-
                 : ListView.builder(
                     padding: const EdgeInsets.all(15),
                     itemCount: resultats.length,
@@ -137,13 +113,10 @@ class _RechercheScreenState
 
                       return Card(
                         color: Colors.white,
-                        margin: const EdgeInsets.only(
-                          bottom: 12,
-                        ),
+                        margin: const EdgeInsets.only(bottom: 12),
 
                         child: ListTile(
-                          contentPadding:
-                              const EdgeInsets.all(12),
+                          contentPadding: const EdgeInsets.all(12),
 
                           leading: Container(
                             width: 55,
@@ -151,8 +124,7 @@ class _RechercheScreenState
 
                             decoration: BoxDecoration(
                               color: const Color(0xFFD8C6F5),
-                              borderRadius:
-                                  BorderRadius.circular(8),
+                              borderRadius: BorderRadius.circular(8),
                             ),
 
                             child: const Icon(
@@ -181,15 +153,12 @@ class _RechercheScreenState
                                   ? Icons.favorite
                                   : Icons.favorite_border,
 
-                              color: livre.estFavori
-                                  ? Colors.red
-                                  : Colors.grey,
+                              color: livre.estFavori ? Colors.red : Colors.grey,
                             ),
 
                             onPressed: () {
                               setState(() {
-                                widget.service
-                                    .basculerFavori(livre.id);
+                                widget.service.basculerFavori(livre.id);
                               });
                             },
                           ),
@@ -198,8 +167,7 @@ class _RechercheScreenState
                             await Navigator.push(
                               context,
                               MaterialPageRoute(
-                                builder: (context) =>
-                                    DetailsLivreScreen(
+                                builder: (context) => DetailsLivreScreen(
                                   livre: livre,
                                   service: widget.service,
                                 ),

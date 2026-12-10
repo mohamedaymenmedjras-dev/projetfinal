@@ -1,5 +1,5 @@
-
 import 'package:flutter/material.dart';
+
 import '../models/livre.dart';
 import '../services/bibliotheque_service.dart';
 import '../theme/app_theme.dart';
@@ -16,13 +16,10 @@ class DetailsLivreScreen extends StatefulWidget {
   });
 
   @override
-  State<DetailsLivreScreen> createState() =>
-      _DetailsLivreScreenState();
+  State<DetailsLivreScreen> createState() => _DetailsLivreScreenState();
 }
 
-class _DetailsLivreScreenState
-    extends State<DetailsLivreScreen> {
-
+class _DetailsLivreScreenState extends State<DetailsLivreScreen> {
   // Fonction de suppression
   Future<void> supprimerLivre() async {
     final confirmation = await showDialog<bool>(
@@ -76,9 +73,7 @@ class _DetailsLivreScreenState
     final livre = widget.livre;
 
     return Scaffold(
-      appBar: AppBar(
-        title: const Text('Détails du livre'),
-      ),
+      appBar: AppBar(title: const Text('Détails du livre')),
 
       body: ListView(
         padding: const EdgeInsets.all(20),
@@ -117,10 +112,7 @@ class _DetailsLivreScreenState
           Text(
             livre.auteur,
             textAlign: TextAlign.center,
-            style: const TextStyle(
-              fontSize: 17,
-              color: Colors.grey,
-            ),
+            style: const TextStyle(fontSize: 17, color: Colors.grey),
           ),
 
           const SizedBox(height: 25),
@@ -146,34 +138,28 @@ class _DetailsLivreScreenState
                 const Divider(),
 
                 ListTile(
-  leading: Icon(
-    livre.estFavori
-        ? Icons.favorite
-        : Icons.favorite_border,
-    color: Colors.red,
-  ),
+                  leading: Icon(
+                    livre.estFavori ? Icons.favorite : Icons.favorite_border,
+                    color: Colors.red,
+                  ),
 
-  title: const Text('Favori'),
+                  title: const Text('Favori'),
 
-  subtitle: Text(
-    livre.estFavori ? 'Oui' : 'Non',
-  ),
+                  subtitle: Text(livre.estFavori ? 'Oui' : 'Non'),
 
-  trailing: IconButton(
-    icon: Icon(
-      livre.estFavori
-          ? Icons.favorite
-          : Icons.favorite_border,
-      color: Colors.red,
-    ),
+                  trailing: IconButton(
+                    icon: Icon(
+                      livre.estFavori ? Icons.favorite : Icons.favorite_border,
+                      color: Colors.red,
+                    ),
 
-    onPressed: () {
-      setState(() {
-        widget.service.basculerFavori(livre.id);
-      });
-    },
-  ),
-),
+                    onPressed: () {
+                      setState(() {
+                        widget.service.basculerFavori(livre.id);
+                      });
+                    },
+                  ),
+                ),
               ],
             ),
           ),
@@ -182,10 +168,7 @@ class _DetailsLivreScreenState
 
           const Text(
             'Description',
-            style: TextStyle(
-              fontSize: 20,
-              fontWeight: FontWeight.bold,
-            ),
+            style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
           ),
 
           const SizedBox(height: 10),
@@ -196,19 +179,12 @@ class _DetailsLivreScreenState
 
           const Text(
             'Notes personnelles',
-            style: TextStyle(
-              fontSize: 20,
-              fontWeight: FontWeight.bold,
-            ),
+            style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
           ),
 
           const SizedBox(height: 10),
 
-          Text(
-            livre.notes.isEmpty
-                ? 'Aucune note personnelle.'
-                : livre.notes,
-          ),
+          Text(livre.notes.isEmpty ? 'Aucune note personnelle.' : livre.notes),
 
           const SizedBox(height: 25),
 
@@ -225,17 +201,13 @@ class _DetailsLivreScreenState
                 ),
               );
 
-              if (!mounted) return;
+              if (!context.mounted) return;
 
               if (resultat == true) {
                 setState(() {});
 
                 ScaffoldMessenger.of(context).showSnackBar(
-                  const SnackBar(
-                    content: Text(
-                      'Livre modifié avec succès !',
-                    ),
-                  ),
+                  const SnackBar(content: Text('Livre modifié avec succès !')),
                 );
               }
             },

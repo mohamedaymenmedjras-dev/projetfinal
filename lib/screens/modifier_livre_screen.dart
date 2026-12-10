@@ -1,5 +1,5 @@
-
 import 'package:flutter/material.dart';
+
 import '../models/livre.dart';
 import '../services/bibliotheque_service.dart';
 
@@ -14,13 +14,10 @@ class ModifierLivreScreen extends StatefulWidget {
   });
 
   @override
-  State<ModifierLivreScreen> createState() =>
-      _ModifierLivreScreenState();
+  State<ModifierLivreScreen> createState() => _ModifierLivreScreenState();
 }
 
-class _ModifierLivreScreenState
-    extends State<ModifierLivreScreen> {
-
+class _ModifierLivreScreenState extends State<ModifierLivreScreen> {
   final _formKey = GlobalKey<FormState>();
 
   late TextEditingController titreController;
@@ -40,31 +37,21 @@ class _ModifierLivreScreenState
     'Autres',
   ];
 
-  final statuts = [
-    'À lire',
-    'En cours',
-    'Terminé',
-  ];
+  final statuts = ['À lire', 'En cours', 'Terminé'];
 
   @override
   void initState() {
     super.initState();
 
-    titreController = TextEditingController(
-      text: widget.livre.titre,
-    );
+    titreController = TextEditingController(text: widget.livre.titre);
 
-    auteurController = TextEditingController(
-      text: widget.livre.auteur,
-    );
+    auteurController = TextEditingController(text: widget.livre.auteur);
 
     descriptionController = TextEditingController(
       text: widget.livre.description,
     );
 
-    notesController = TextEditingController(
-      text: widget.livre.notes,
-    );
+    notesController = TextEditingController(text: widget.livre.notes);
 
     categorie = widget.livre.categorie;
     statut = widget.livre.statut;
@@ -72,13 +59,11 @@ class _ModifierLivreScreenState
 
   void modifierLivre() {
     if (_formKey.currentState!.validate()) {
-
       widget.livre.titre = titreController.text.trim();
       widget.livre.auteur = auteurController.text.trim();
       widget.livre.categorie = categorie;
       widget.livre.statut = statut;
-      widget.livre.description =
-          descriptionController.text.trim();
+      widget.livre.description = descriptionController.text.trim();
       widget.livre.notes = notesController.text.trim();
 
       widget.service.modifierLivre(widget.livre);
@@ -99,9 +84,7 @@ class _ModifierLivreScreenState
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-        title: const Text('Modifier un livre'),
-      ),
+      appBar: AppBar(title: const Text('Modifier un livre')),
 
       body: Form(
         key: _formKey,
@@ -117,8 +100,7 @@ class _ModifierLivreScreenState
                 prefixIcon: Icon(Icons.menu_book),
               ),
               validator: (value) {
-                if (value == null ||
-                    value.trim().isEmpty) {
+                if (value == null || value.trim().isEmpty) {
                   return 'Veuillez saisir un titre';
                 }
                 return null;
@@ -134,8 +116,7 @@ class _ModifierLivreScreenState
                 prefixIcon: Icon(Icons.person),
               ),
               validator: (value) {
-                if (value == null ||
-                    value.trim().isEmpty) {
+                if (value == null || value.trim().isEmpty) {
                   return 'Veuillez saisir un auteur';
                 }
                 return null;
@@ -151,10 +132,7 @@ class _ModifierLivreScreenState
                 prefixIcon: Icon(Icons.category),
               ),
               items: categories.map((element) {
-                return DropdownMenuItem(
-                  value: element,
-                  child: Text(element),
-                );
+                return DropdownMenuItem(value: element, child: Text(element));
               }).toList(),
               onChanged: (value) {
                 setState(() {
@@ -172,10 +150,7 @@ class _ModifierLivreScreenState
                 prefixIcon: Icon(Icons.bookmark),
               ),
               items: statuts.map((element) {
-                return DropdownMenuItem(
-                  value: element,
-                  child: Text(element),
-                );
+                return DropdownMenuItem(value: element, child: Text(element));
               }).toList(),
               onChanged: (value) {
                 setState(() {
@@ -189,9 +164,7 @@ class _ModifierLivreScreenState
             TextFormField(
               controller: descriptionController,
               maxLines: 4,
-              decoration: const InputDecoration(
-                labelText: 'Description',
-              ),
+              decoration: const InputDecoration(labelText: 'Description'),
             ),
 
             const SizedBox(height: 15),

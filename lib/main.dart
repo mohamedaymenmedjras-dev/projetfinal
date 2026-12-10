@@ -1,5 +1,5 @@
-
 import 'package:flutter/material.dart';
+
 import 'services/bibliotheque_service.dart';
 import 'theme/app_theme.dart';
 import 'widgets/navigation.dart';
@@ -11,8 +11,7 @@ void main() {
 class MaBibliotheque extends StatelessWidget {
   MaBibliotheque({super.key});
 
-  final BibliothequeService service =
-      BibliothequeService();
+  final BibliothequeService service = BibliothequeService();
 
   @override
   Widget build(BuildContext context) {

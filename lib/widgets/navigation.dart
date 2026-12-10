@@ -1,5 +1,5 @@
-
 import 'package:flutter/material.dart';
+
 import '../screens/accueil_screen.dart';
 import '../screens/mes_livres_screen.dart';
 import '../screens/categories_screen.dart';
@@ -11,22 +11,17 @@ import '../theme/app_theme.dart';
 class Navigation extends StatefulWidget {
   final BibliothequeService service;
 
-  const Navigation({
-    super.key,
-    required this.service,
-  });
+  const Navigation({super.key, required this.service});
 
   @override
   State<Navigation> createState() => _NavigationState();
 }
 
 class _NavigationState extends State<Navigation> {
-
   int indexActuel = 0;
 
   @override
   Widget build(BuildContext context) {
-
     final pages = [
       AccueilScreen(service: widget.service),
 
@@ -56,10 +51,7 @@ class _NavigationState extends State<Navigation> {
         },
 
         items: const [
-          BottomNavigationBarItem(
-            icon: Icon(Icons.home),
-            label: 'Accueil',
-          ),
+          BottomNavigationBarItem(icon: Icon(Icons.home), label: 'Accueil'),
 
           BottomNavigationBarItem(
             icon: Icon(Icons.menu_book),
@@ -71,15 +63,9 @@ class _NavigationState extends State<Navigation> {
             label: 'Catégories',
           ),
 
-          BottomNavigationBarItem(
-            icon: Icon(Icons.favorite),
-            label: 'Favoris',
-          ),
+          BottomNavigationBarItem(icon: Icon(Icons.favorite), label: 'Favoris'),
 
-          BottomNavigationBarItem(
-            icon: Icon(Icons.search),
-            label: 'Recherche',
-          ),
+          BottomNavigationBarItem(icon: Icon(Icons.search), label: 'Recherche'),
         ],
       ),
     );

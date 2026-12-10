@@ -1,5 +1,5 @@
-
 import 'package:flutter/material.dart';
+
 import '../services/bibliotheque_service.dart';
 import '../theme/app_theme.dart';
 import 'details_livre_screen.dart';
@@ -7,19 +7,13 @@ import 'details_livre_screen.dart';
 class CategoriesScreen extends StatefulWidget {
   final BibliothequeService service;
 
-  const CategoriesScreen({
-    super.key,
-    required this.service,
-  });
+  const CategoriesScreen({super.key, required this.service});
 
   @override
-  State<CategoriesScreen> createState() =>
-      _CategoriesScreenState();
+  State<CategoriesScreen> createState() => _CategoriesScreenState();
 }
 
-class _CategoriesScreenState
-    extends State<CategoriesScreen> {
-
+class _CategoriesScreenState extends State<CategoriesScreen> {
   String categorieSelectionnee = 'Toutes';
 
   final categories = [
@@ -34,7 +28,6 @@ class _CategoriesScreenState
 
   @override
   Widget build(BuildContext context) {
-
     final livres = widget.service.obtenirLivres();
 
     final livresFiltres = categorieSelectionnee == 'Toutes'
@@ -44,14 +37,11 @@ class _CategoriesScreenState
           }).toList();
 
     return Scaffold(
-      appBar: AppBar(
-        title: const Text('Catégories'),
-      ),
+      appBar: AppBar(title: const Text('Catégories')),
 
       body: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-
           const Padding(
             padding: EdgeInsets.all(20),
             child: Text(
@@ -68,9 +58,7 @@ class _CategoriesScreenState
             height: 110,
             child: ListView.builder(
               scrollDirection: Axis.horizontal,
-              padding: const EdgeInsets.symmetric(
-                horizontal: 15,
-              ),
+              padding: const EdgeInsets.symmetric(horizontal: 15),
               itemCount: categories.length,
 
               itemBuilder: (context, index) {
@@ -82,8 +70,7 @@ class _CategoriesScreenState
                         return livre.categorie == categorie;
                       }).length;
 
-                final selectionnee =
-                    categorieSelectionnee == categorie;
+                final selectionnee = categorieSelectionnee == categorie;
 
                 return GestureDetector(
                   onTap: () {
@@ -132,9 +119,7 @@ class _CategoriesScreenState
                           '$nombre livre(s)',
                           style: TextStyle(
                             fontSize: 12,
-                            color: selectionnee
-                                ? Colors.white
-                                : Colors.grey,
+                            color: selectionnee ? Colors.white : Colors.grey,
                           ),
                         ),
                       ],
@@ -149,24 +134,15 @@ class _CategoriesScreenState
             padding: const EdgeInsets.all(20),
             child: Text(
               '${livresFiltres.length} livre(s) disponible(s)',
-              style: const TextStyle(
-                fontSize: 18,
-                fontWeight: FontWeight.bold,
-              ),
+              style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
             ),
           ),
 
           Expanded(
             child: livresFiltres.isEmpty
-                ? const Center(
-                    child: Text(
-                      'Aucun livre dans cette catégorie',
-                    ),
-                  )
+                ? const Center(child: Text('Aucun livre dans cette catégorie'))
                 : ListView.builder(
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: 15,
-                    ),
+                    padding: const EdgeInsets.symmetric(horizontal: 15),
                     itemCount: livresFiltres.length,
 
                     itemBuilder: (context, index) {
@@ -174,21 +150,17 @@ class _CategoriesScreenState
 
                       return Card(
                         color: Colors.white,
-                        margin: const EdgeInsets.only(
-                          bottom: 12,
-                        ),
+                        margin: const EdgeInsets.only(bottom: 12),
 
                         child: ListTile(
-                          contentPadding:
-                              const EdgeInsets.all(12),
+                          contentPadding: const EdgeInsets.all(12),
 
                           leading: Container(
                             width: 50,
                             height: 65,
                             decoration: BoxDecoration(
                               color: const Color(0xFFD8C6F5),
-                              borderRadius:
-                                  BorderRadius.circular(8),
+                              borderRadius: BorderRadius.circular(8),
                             ),
                             child: const Icon(
                               Icons.menu_book,
@@ -198,14 +170,10 @@ class _CategoriesScreenState
 
                           title: Text(
                             livre.titre,
-                            style: const TextStyle(
-                              fontWeight: FontWeight.bold,
-                            ),
+                            style: const TextStyle(fontWeight: FontWeight.bold),
                           ),
 
-                          subtitle: Text(
-                            '${livre.auteur}\n${livre.statut}',
-                          ),
+                          subtitle: Text('${livre.auteur}\n${livre.statut}'),
 
                           trailing: const Icon(
                             Icons.arrow_forward_ios,
@@ -216,8 +184,7 @@ class _CategoriesScreenState
                             await Navigator.push(
                               context,
                               MaterialPageRoute(
-                                builder: (context) =>
-                                    DetailsLivreScreen(
+                                builder: (context) => DetailsLivreScreen(
                                   livre: livre,
                                   service: widget.service,
                                 ),

@@ -1,15 +1,12 @@
-
 import 'package:flutter/material.dart';
+
 import '../services/bibliotheque_service.dart';
 import '../theme/app_theme.dart';
 
 class AccueilScreen extends StatelessWidget {
   final BibliothequeService service;
 
-  const AccueilScreen({
-    super.key,
-    required this.service,
-  });
+  const AccueilScreen({super.key, required this.service});
 
   @override
   Widget build(BuildContext context) {
@@ -23,9 +20,7 @@ class AccueilScreen extends StatelessWidget {
     ];
 
     return Scaffold(
-      appBar: AppBar(
-        title: const Text('Ma Bibliothèque'),
-      ),
+      appBar: AppBar(title: const Text('Ma Bibliothèque')),
       body: ListView(
         padding: const EdgeInsets.all(20),
         children: [
@@ -40,10 +35,7 @@ class AccueilScreen extends StatelessWidget {
           const SizedBox(height: 8),
           const Text(
             'Gérez votre bibliothèque personnelle.',
-            style: TextStyle(
-              fontSize: 16,
-              color: Colors.grey,
-            ),
+            style: TextStyle(fontSize: 16, color: Colors.grey),
           ),
           const SizedBox(height: 24),
 
@@ -56,15 +48,10 @@ class AccueilScreen extends StatelessWidget {
             ),
             child: Row(
               children: [
-                const Icon(
-                  Icons.menu_book,
-                  color: Colors.white,
-                  size: 40,
-                ),
+                const Icon(Icons.menu_book, color: Colors.white, size: 40),
                 const SizedBox(width: 20),
                 Column(
-                  crossAxisAlignment:
-                      CrossAxisAlignment.start,
+                  crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
                       '${livres.length} livres',
@@ -76,9 +63,7 @@ class AccueilScreen extends StatelessWidget {
                     ),
                     const Text(
                       'Dans votre bibliothèque',
-                      style: TextStyle(
-                        color: Colors.white70,
-                      ),
+                      style: TextStyle(color: Colors.white70),
                     ),
                   ],
                 ),
@@ -90,10 +75,7 @@ class AccueilScreen extends StatelessWidget {
 
           const Text(
             'Livres récents',
-            style: TextStyle(
-              fontSize: 20,
-              fontWeight: FontWeight.bold,
-            ),
+            style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
           ),
 
           const SizedBox(height: 15),
@@ -103,8 +85,7 @@ class AccueilScreen extends StatelessWidget {
             shrinkWrap: true,
             physics: const NeverScrollableScrollPhysics(),
             itemCount: livres.length,
-            gridDelegate:
-                const SliverGridDelegateWithMaxCrossAxisExtent(
+            gridDelegate: const SliverGridDelegateWithMaxCrossAxisExtent(
               maxCrossAxisExtent: 220,
               crossAxisSpacing: 15,
               mainAxisSpacing: 15,
@@ -118,8 +99,7 @@ class AccueilScreen extends StatelessWidget {
                 elevation: 1,
                 clipBehavior: Clip.antiAlias,
                 child: Column(
-                  crossAxisAlignment:
-                      CrossAxisAlignment.start,
+                  crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Expanded(
                       child: Container(
@@ -135,8 +115,7 @@ class AccueilScreen extends StatelessWidget {
                     Padding(
                       padding: const EdgeInsets.all(12),
                       child: Column(
-                        crossAxisAlignment:
-                            CrossAxisAlignment.start,
+                        crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Text(
                             livre.titre,
@@ -152,9 +131,7 @@ class AccueilScreen extends StatelessWidget {
                             livre.auteur,
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
-                            style: const TextStyle(
-                              color: Colors.grey,
-                            ),
+                            style: const TextStyle(color: Colors.grey),
                           ),
                         ],
                       ),

@@ -1,4 +1,3 @@
-
 import 'package:flutter/material.dart';
 
 class AppTheme {
@@ -12,9 +11,7 @@ class AppTheme {
 
     scaffoldBackgroundColor: fond,
 
-    colorScheme: ColorScheme.fromSeed(
-      seedColor: bleuPrincipal,
-    ),
+    colorScheme: ColorScheme.fromSeed(seedColor: bleuPrincipal),
 
     appBarTheme: const AppBarTheme(
       backgroundColor: bleuPrincipal,
@@ -28,9 +25,7 @@ class AppTheme {
         backgroundColor: bleuPrincipal,
         foregroundColor: Colors.white,
         minimumSize: const Size(0, 48),
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(10),
-        ),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
       ),
     ),
 
