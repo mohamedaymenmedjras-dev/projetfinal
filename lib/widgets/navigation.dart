@@ -4,6 +4,7 @@ import '../screens/accueil_screen.dart';
 import '../screens/mes_livres_screen.dart';
 import '../screens/categories_screen.dart';
 import '../screens/favoris_screen.dart';
+import '../screens/recherche_screen.dart';
 import '../services/bibliotheque_service.dart';
 import '../theme/app_theme.dart';
 
@@ -35,14 +36,7 @@ class _NavigationState extends State<Navigation> {
 
       FavorisScreen(service: widget.service),
 
-      Scaffold(
-        appBar: AppBar(
-          title: const Text('Recherche'),
-        ),
-        body: const Center(
-          child: Text('Recherche'),
-        ),
-      ),
+      RechercheScreen(service: widget.service),
     ];
 
     return Scaffold(

@@ -72,9 +72,19 @@ class BibliothequeService {
     }
   }
 
-  List<Livre> obtenirFavoris() {
+    List<Livre> obtenirFavoris() {
     return livres.where(
       (livre) => livre.estFavori,
     ).toList();
+  }
+
+  List<Livre> rechercherLivres(String recherche) {
+    final mot = recherche.trim().toLowerCase();
+
+    return livres.where((livre) {
+      return livre.titre.toLowerCase().contains(mot) ||
+          livre.auteur.toLowerCase().contains(mot) ||
+          livre.categorie.toLowerCase().contains(mot);
+    }).toList();
   }
 }
